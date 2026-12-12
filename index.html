@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Randowik</title>
+
+        <script
+            type="module"
+            src="https://cdn.jsdelivr.net/gh/starfederation/datastar@v1.0.5/bundles/datastar.js"
+        ></script>
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/simpledotcss/simple.min.css"
+        />
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="https://github.com/kevquirk/simple.css">
+                    <svg
+                        class="github-icon"
+                        viewBox="0 0 512 512"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style="
+                            width: 1em;
+                            height: 1em;
+                            vertical-align: middle;
+                            margin-right: 0.25rem;
+                            fill: currentColor;
+                        "
+                    >
+                        <path
+                            d="M256.004 6.321c-141.369 0-256.004 114.609-256.004 255.999 0 113.107 73.352 209.066 175.068 242.918 12.793 2.369 17.496-5.555 17.496-12.316 0-6.102-0.24-26.271-0.348-47.662-71.224 15.488-86.252-30.205-86.252-30.205-11.641-29.588-28.424-37.458-28.424-37.458-23.226-15.889 1.755-15.562 1.755-15.562 25.7 1.805 39.238 26.383 39.238 26.383 22.836 39.135 59.888 27.82 74.502 21.279 2.294-16.543 8.926-27.84 16.253-34.232-56.865-6.471-116.638-28.425-116.638-126.516 0-27.949 10.002-50.787 26.38-68.714-2.658-6.45-11.427-32.486 2.476-67.75 0 0 21.503-6.876 70.42 26.245 20.418-5.674 42.318-8.518 64.077-8.617 21.751 0.099 43.668 2.943 64.128 8.617 48.867-33.122 70.328-26.245 70.328-26.245 13.936 35.264 5.175 61.3 2.518 67.75 16.41 17.928 26.347 40.766 26.347 68.714 0 98.327-59.889 119.975-116.895 126.312 9.182 7.945 17.362 23.523 17.362 47.406 0 34.254-0.298 61.822-0.298 70.254 0 6.814 4.611 14.797 17.586 12.283 101.661-33.888 174.921-129.813 174.921-242.884 0-141.39-114.617-255.999-255.996-255.999z"
+                            fill="currentColor"
+                        ></path>
+                    </svg>
+                    GitHub
+                </a>
+            </nav>
+            <h1>Randowik</h1>
+            <p>A CSS framework that makes semantic HTML look good.</p>
+        </header>
+
+        <main>
+            <form
+                style="
+                    display: grid;
+                    gap: 1rem;
+                    grid-template-columns: repeat(2, auto);
+                    align-items: center;
+                    justify-content: center;
+                "
+            >
+                <label for="lang">Language</label>
+                <select id="lang" name="lang" data-bind:lang>
+                    <option value="">--Please choose a language--</option>
+                    <option value="af">Afrikaans</option>
+                    <option value="sq">Albanian</option>
+                    <option value="arz">Arabic, Egyptian</option>
+                    <option value="afb">Arabic, Gulf</option>
+                    <option value="ar">Arabic, MSA</option>
+                    <option value="apc">Arabic, North Levantine</option>
+                    <option value="ajp">Arabic, South Levantine</option>
+                    <option value="hy">Armenian</option>
+                    <option value="xcl">Armenian, Old</option>
+                    <option value="rup">Aromanian</option>
+                    <option value="as">Assamese</option>
+                    <option value="aii">Assyrian Neo-Aramaic</option>
+                    <option value="ast">Asturian</option>
+                    <option value="az">Azerbaijani</option>
+                    <option value="ba">Bashkir</option>
+                    <option value="eu">Basque</option>
+                    <option value="be">Belarusian</option>
+                    <option value="bn">Bengali</option>
+                    <option value="bcl">Bikol, Central</option>
+                    <option value="bg">Bulgarian</option>
+                    <option value="my">Burmese</option>
+                    <option value="ca">Catalan</option>
+                    <option value="ceb">Cebuano</option>
+                    <option value="zh">Chinese</option>
+                    <option value="yue">Chinese, Cantonese</option>
+                    <option value="cmn">Chinese, Mandarin</option>
+                    <option value="cim">Cimbrian</option>
+                    <option value="cop">Coptic</option>
+                    <option value="kw">Cornish</option>
+                    <option value="crh">Crimean Tatar</option>
+                    <option value="cs">Czech</option>
+                    <option value="zlw-ocs">Czech, Old</option>
+                    <option value="da">Danish</option>
+                    <option value="nl">Dutch</option>
+                    <option value="dum">Dutch, Middle</option>
+                    <option value="egy">Egyptian</option>
+                    <option value="en" selected="selected">English</option>
+                    <option value="enm">English, Middle</option>
+                    <option value="ang">English, Old</option>
+                    <option value="simple">English, Simple</option>
+                    <option value="eo">Esperanto</option>
+                    <option value="et">Estonian</option>
+                    <option value="fo">Faroese</option>
+                    <option value="fi">Finnish</option>
+                    <option value="fr">French</option>
+                    <option value="frm">French, Middle</option>
+                    <option value="fro">French, Old</option>
+                    <option value="gl">Galician</option>
+                    <option value="ka">Georgian</option>
+                    <option value="de">German</option>
+                    <option value="goh">German, Old High</option>
+                    <option value="got">Gothic</option>
+                    <option value="el">Greek</option>
+                    <option value="grc">Greek, Ancient</option>
+                    <option value="gu">Gujarati</option>
+                    <option value="haw">Hawaiian</option>
+                    <option value="he">Hebrew</option>
+                    <option value="hi">Hindi</option>
+                    <option value="hu">Hungarian</option>
+                    <option value="is">Icelandic</option>
+                    <option value="io">Ido</option>
+                    <option value="id">Indonesian</option>
+                    <option value="izh">Ingrian</option>
+                    <option value="ia">Interlingua</option>
+                    <option value="ga">Irish</option>
+                    <option value="sga">Irish, Old</option>
+                    <option value="it">Italian</option>
+                    <option value="ja">Japanese</option>
+                    <option value="jv">Javanese</option>
+                    <option value="kn">Kannada</option>
+                    <option value="csb">Kashubian</option>
+                    <option value="kk">Kazakh</option>
+                    <option value="kix">Khiamniungan Naga</option>
+                    <option value="km">Khmer</option>
+                    <option value="ko">Korean</option>
+                    <option value="ku">Kurdish</option>
+                    <option value="kmr">Kurdish, Northern</option>
+                    <option value="ky">Kyrgyz</option>
+                    <option value="lld">Ladin</option>
+                    <option value="lo">Lao</option>
+                    <option value="la">Latin</option>
+                    <option value="lv">Latvian</option>
+                    <option value="lzz">Laz</option>
+                    <option value="lt">Lithuanian</option>
+                    <option value="liv">Livonian</option>
+                    <option value="lb">Luxembourgish</option>
+                    <option value="mk">Macedonian</option>
+                    <option value="mg">Malagasy</option>
+                    <option value="ms">Malay</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="mt">Maltese</option>
+                    <option value="gv">Manx</option>
+                    <option value="mr">Marathi</option>
+                    <option value="mn">Mongolian</option>
+                    <option value="mi">Māori</option>
+                    <option value="nah">Nahuatl, Classical</option>
+                    <option value="nv">Navajo</option>
+                    <option value="nrf">Norman</option>
+                    <option value="se">Northern Sami</option>
+                    <option value="no">Norwegian</option>
+                    <option value="nb">Norwegian, Bokmål</option>
+                    <option value="nn">Norwegian, Nynorsk</option>
+                    <option value="oc">Occitan</option>
+                    <option value="or">Odia</option>
+                    <option value="cu">Old Church Slavonic</option>
+                    <option value="non">Old Norse</option>
+                    <option value="pi">Pali</option>
+                    <option value="rsk">Pannonian Rusyn</option>
+                    <option value="fa">Persian</option>
+                    <option value="pdt">Plautdietsch</option>
+                    <option value="pl">Polish</option>
+                    <option value="zlw-opl">Polish, Old</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="urj-fin-pro">Proto-Finnic</option>
+                    <option value="gem-pro">Proto-Germanic</option>
+                    <option value="sla-pro">Proto-Slavic</option>
+                    <option value="gmw-pro">Proto-West Germanic</option>
+                    <option value="pa">Punjabi</option>
+                    <option value="ro">Romanian</option>
+                    <option value="ru">Russian</option>
+                    <option value="sa">Sanskrit</option>
+                    <option value="sco">Scots</option>
+                    <option value="gd">Scottish Gaelic</option>
+                    <option value="sh">Serbo-Croatian</option>
+                    <option value="scn">Sicilian</option>
+                    <option value="sk">Slovak</option>
+                    <option value="sl">Slovene</option>
+                    <option value="dsb">Sorbian, Lower</option>
+                    <option value="es">Spanish</option>
+                    <option value="su">Sundanese</option>
+                    <option value="sw">Swahili</option>
+                    <option value="sv">Swedish</option>
+                    <option value="syc">Syriac, Classical</option>
+                    <option value="tl">Tagalog</option>
+                    <option value="tg">Tajik</option>
+                    <option value="ta">Tamil</option>
+                    <option value="tt">Tatar</option>
+                    <option value="te">Telugu</option>
+                    <option value="th">Thai</option>
+                    <option value="bo">Tibetan</option>
+                    <option value="tok">Toki Pona</option>
+                    <option value="tr">Turkish</option>
+                    <option value="ota">Turkish, Ottoman</option>
+                    <option value="uk">Ukrainian</option>
+                    <option value="ur">Urdu</option>
+                    <option value="ug">Uyghur</option>
+                    <option value="uz">Uzbek</option>
+                    <option value="vec">Venetan</option>
+                    <option value="vi">Vietnamese</option>
+                    <option value="vo">Volapük</option>
+                    <option value="vot">Votic</option>
+                    <option value="cy">Welsh</option>
+                    <option value="ady">West Circassian</option>
+                    <option value="fy">West Frisian</option>
+                    <option value="sah">Yakut</option>
+                    <option value="yi">Yiddish</option>
+                    <option value="yo">Yoruba</option>
+                    <option value="zu">Zulu</option>
+                </select>
+                <label for="page">Page</label>
+                <select name="page" id="page" data-bind:page>
+                    <option value="">--Please choose a page--</option>
+                    <option value="wiktionary" selected="selected">
+                        Wiktionary
+                    </option>
+                    <option value="wikipedia">Wikipedia</option>
+                    <option value="wikisource">Wikisource</option>
+                </select>
+                <label for="random">Random</label>
+                <select name="random" id="random" data-bind:random>
+                    <option value="">--Please choose a random--</option>
+                    <option value="Special:Random">
+                        Random page or subpage
+                    </option>
+                    <option value="Special:Randomrootpage">
+                        Random root page
+                    </option>
+                    <option
+                        value="Special:RandomInCategory"
+                        selected="selected"
+                    >
+                        Random page in category
+                    </option>
+                </select>
+                <label for="namespace">Namespace</label>
+                <select
+                    name="namespace"
+                    id="namespace"
+                    data-bind:namespace
+                    data-attr:disabled="$random === 'Special:RandomInCategory'"
+                >
+                    <option value="">Page</option>
+                    <option
+                        value="Author"
+                        data-attr:disabled="$page !== 'wikisource'"
+                    >
+                        Author
+                    </option>
+                    <option value="Category">Category</option>
+                    <option value="Portal">Portal</option>
+                </select>
+                <label for="category">Category</label>
+                <input
+                    type="text"
+                    name="category"
+                    id="category"
+                    data-bind:category=""
+                    data-attr:disabled="$random !== 'Special:RandomInCategory'"
+                    value="Category:Vietnamese terms with archaic senses#Vietnamese"
+                />
+            </form>
+
+            <p class="notice">
+                Final link:
+                <a
+                    data-attr:href="$final"
+                    data-text="$final"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                ></a>
+            </p>
+
+            <button
+                type="button"
+                data-computed:final="`https://${$lang}.${$page}.org/wiki/${$random}/${$random === 'Special:RandomInCategory' ? $category : $namespace}`"
+                data-on:click="
+                        document.querySelector('iframe') && document.querySelector('iframe').remove();
+                        
+                        const iframe = document.createElement('iframe');
+                        
+                        iframe.src = $final;
+                        iframe.style.width = 'stretch';
+                        iframe.style.height = '50dvh';
+                        iframe.style.border = 'var(--border-width) solid var(--accent)';
+                        iframe.style.borderRadius = 'var(--standard-border-radius)';
+                        iframe.style.margin = '2rem 0';
+
+                        document.querySelector('button').after(iframe);"
+            >
+                Show the page below
+            </button>
+
+            <!-- <details>
+                <summary>Debugging panel</summary>
+                <pre data-json-signals></pre>
+            </details> -->
+        </main>
+
+        <footer>
+            <p>
+                Simple.css was created by
+                <a href="https://kevquirk.com">Kev Quirk</a>
+                and is licensed under the MIT license.<br />
+                <a href="https://github.com/kevquirk/simplecss.org"
+                    >Source code for this site</a
+                >
+            </p>
+            <a
+                style="display: none"
+                rel="me"
+                href="https://fosstodon.org/@purecommons"
+                >Mastodon</a
+            >
+            <a style="display: none" rel="me" href="https://fosstodon.org/@kev"
+                >Mastodon</a
+            >
+            <script src="https://neatstats.net/view.js"></script>
+        </footer>
+    </body>
+</html>
