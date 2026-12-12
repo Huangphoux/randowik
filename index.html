@@ -32,11 +32,16 @@
                     GitHub
                 </a>
             </nav>
+
             <h1>Randowik!</h1>
             <p>A simple page to customize the link to Wikimedia random page.</p>
         </header>
 
         <main>
+            <details>
+                <summary>Debugging signals</summary>
+                <pre data-json-signals></pre>
+            </details>
             <form
                 style="
                     display: grid;
@@ -47,7 +52,13 @@
                 "
             >
                 <label for="lang">Language</label>
-                <select id="lang" name="lang" data-bind:lang>
+                <select
+                    id="lang"
+                    name="lang"
+                    data-bind:lang
+                    data-init="$lang = localStorage.lang"
+                    data-effect="localStorage.lang = $lang"
+                >
                     <option value="">--Please choose a language--</option>
                     <option value="af">Afrikaans</option>
                     <option value="sq">Albanian</option>
@@ -208,8 +219,15 @@
                     <option value="yo">Yoruba</option>
                     <option value="zu">Zulu</option>
                 </select>
+
                 <label for="page">Page</label>
-                <select name="page" id="page" data-bind:page>
+                <select
+                    name="page"
+                    id="page"
+                    data-bind:page
+                    data-init="$page = localStorage.page"
+                    data-effect="localStorage.page = $page"
+                >
                     <option value="">--Please choose a page--</option>
                     <option value="wiktionary" selected="selected">
                         Wiktionary
@@ -217,8 +235,15 @@
                     <option value="wikipedia">Wikipedia</option>
                     <option value="wikisource">Wikisource</option>
                 </select>
+
                 <label for="random">Random</label>
-                <select name="random" id="random" data-bind:random>
+                <select
+                    name="random"
+                    id="random"
+                    data-bind:random
+                    data-init="$random = localStorage.random"
+                    data-effect="localStorage.random = $random"
+                >
                     <option value="">--Please choose a random--</option>
                     <option value="Special:Random">
                         Random page or subpage
@@ -233,12 +258,15 @@
                         Random page in category
                     </option>
                 </select>
+
                 <label for="namespace">Namespace</label>
                 <select
                     name="namespace"
                     id="namespace"
                     data-bind:namespace
                     data-attr:disabled="$random === 'Special:RandomInCategory'"
+                    data-init="$namespace = localStorage.namespace"
+                    data-effect="localStorage.namespace = $namespace"
                 >
                     <option value="">Page</option>
                     <option
@@ -250,6 +278,7 @@
                     <option value="Category">Category</option>
                     <option value="Portal">Portal</option>
                 </select>
+
                 <label for="category">Category</label>
                 <input
                     type="text"
@@ -257,7 +286,10 @@
                     id="category"
                     data-bind:category=""
                     data-attr:disabled="$random !== 'Special:RandomInCategory'"
+                    placeholder="Category:Category name here#Jump to this language"
                     value="Category:Vietnamese terms with archaic senses#Vietnamese"
+                    data-init="$category = localStorage.category"
+                    data-effect="localStorage.category = $category"
                 />
             </form>
 
@@ -278,29 +310,25 @@
                 <button
                     type="button"
                     data-on:click="
-                            document.querySelector('iframe') && document.querySelector('iframe').remove();
-                
-                            const iframe = document.createElement('iframe');
-                
-                            iframe.src = $final;
-                            iframe.srcdoc = '<h1>Loading…</h1>';
-                            iframe.style.width = 'stretch';
-                            iframe.style.height = '50dvh';
-                            iframe.style.border = 'var(--border-width) solid var(--accent)';
-                            iframe.style.borderRadius = 'var(--standard-border-radius)';
-                            iframe.setAttribute('data-on:load', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)');
-                          
+                        document.querySelector('iframe') && document.querySelector('iframe').remove();
+            
+                        const iframe = document.createElement('iframe');
+            
+                        iframe.src = $final;
+                        iframe.srcdoc = '<h1>Loading…</h1>';
+                        iframe.style.width = 'stretch';
+                        iframe.style.height = '50dvh';
+                        iframe.style.border = 'var(--border-width) solid var(--accent)';
+                        iframe.style.borderRadius = 'var(--standard-border-radius)';
+                        iframe.setAttribute('data-on:load', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)');
+                        
 
-                            document.querySelector('section').after(iframe);"
+                        document.querySelector('section').after(iframe);
+                    "
                 >
                     Show the page below
                 </button>
             </section>
-
-            <!-- <details>
-                <summary>Debugging signals</summary>
-                <pre data-json-signals></pre>
-            </details> -->
         </main>
 
         <footer>
