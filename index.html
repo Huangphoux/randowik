@@ -317,7 +317,7 @@
                         iframe.src = $final;
                         iframe.srcdoc = '<h1>Loading…</h1>';
                         iframe.style.width = 'stretch';
-                        iframe.style.height = '50dvh';
+                        iframe.style.height = '70dvh';
                         iframe.style.border = 'var(--border-width) solid var(--accent)';
                         iframe.style.borderRadius = 'var(--standard-border-radius)';
                         iframe.setAttribute('data-on:load', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)');
@@ -325,8 +325,9 @@
 
                         document.querySelector('section').after(iframe);
                     "
+                    data-on:keydown__window="evt.key === 's' && document.querySelector('button').click()"
                 >
-                    Show the page below
+                    Show the page below (Shortcut: S)
                 </button>
             </section>
         </main>
