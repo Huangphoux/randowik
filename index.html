@@ -96,7 +96,7 @@
                     <option value="nl">Dutch</option>
                     <option value="dum">Dutch, Middle</option>
                     <option value="egy">Egyptian</option>
-                    <option value="en" selected="selected">English</option>
+                    <option value="en">English</option>
                     <option value="enm">English, Middle</option>
                     <option value="ang">English, Old</option>
                     <option value="simple">English, Simple</option>
@@ -229,9 +229,7 @@
                     data-effect="localStorage.page = $page"
                 >
                     <option value="">--Please choose a page--</option>
-                    <option value="wiktionary" selected="selected">
-                        Wiktionary
-                    </option>
+                    <option value="wiktionary">Wiktionary</option>
                     <option value="wikipedia">Wikipedia</option>
                     <option value="wikisource">Wikisource</option>
                 </select>
@@ -251,10 +249,7 @@
                     <option value="Special:Randomrootpage">
                         Random root page
                     </option>
-                    <option
-                        value="Special:RandomInCategory"
-                        selected="selected"
-                    >
+                    <option value="Special:RandomInCategory">
                         Random page in category
                     </option>
                 </select>
@@ -286,8 +281,7 @@
                     id="category"
                     data-bind:category=""
                     data-attr:disabled="$random !== 'Special:RandomInCategory'"
-                    placeholder="Category:Category name here#Jump to this language"
-                    value="Category:Vietnamese terms with archaic senses#Vietnamese"
+                    placeholder="Category:Category name here"
                     data-init="$category = localStorage.category"
                     data-effect="localStorage.category = $category"
                 />
