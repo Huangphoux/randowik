@@ -62,9 +62,10 @@
                         iframe.style.height = '70vh'
                         iframe.style.border = 'var(--border-width) solid var(--accent)'
                         iframe.style.borderRadius = 'var(--standard-border-radius)'
-                        iframe.setAttribute('data-on:load', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)')
+                        iframe.setAttribute('onload', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)')
 
-                        document.querySelector('div').insertAdjacentElement('afterbegin', iframe);
+                        document.querySelector('div').insertAdjacentElement('afterbegin', iframe)
+                        iframe.scrollIntoView()
                     "
                     data-on:keydown__window="evt.key === 's' && document.querySelector('button').click()"
                 >
