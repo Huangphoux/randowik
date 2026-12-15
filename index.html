@@ -304,18 +304,17 @@
                 <button
                     type="button"
                     data-on:click="
-                        document.querySelector('iframe') && document.querySelector('iframe').remove();
+                        if ( document.querySelector('iframe') ){ document.querySelector('iframe').remove() }
             
-                        const iframe = document.createElement('iframe');
+                        const iframe = document.createElement('iframe')
             
-                        iframe.src = $final;
-                        iframe.srcdoc = '<h1>Loading…</h1>';
-                        iframe.style.width = 'stretch';
-                        iframe.style.height = '70dvh';
-                        iframe.style.border = 'var(--border-width) solid var(--accent)';
-                        iframe.style.borderRadius = 'var(--standard-border-radius)';
-                        iframe.setAttribute('data-on:load', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)');
-                        
+                        iframe.src = $final
+                        iframe.srcdoc = '<h1>Loading…</h1>'
+                        iframe.style.width = 'stretch'
+                        iframe.style.height = '70dvh'
+                        iframe.style.border = 'var(--border-width) solid var(--accent)'
+                        iframe.style.borderRadius = 'var(--standard-border-radius)'
+                        iframe.setAttribute('data-on:load', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)')
 
                         document.querySelector('section').after(iframe);
                     "
@@ -330,10 +329,11 @@
             <p>
                 Randowik was created by
                 <a href="https://github.com/Huangphoux/">Huangphoux</a>
-                and is licensed under the NON-AI-MIT license.<br />
-                <a href="https://github.com/Huangphoux/randowik"
-                    >Source code for this site</a
-                >
+                and is licensed under the
+                <a
+                    href="https://github.com/non-ai-licenses/non-ai-licenses/blob/main/LICENSE"
+                    >NON-AI-MIT license</a
+                >.<br />
             </p>
         </footer>
     </body>
