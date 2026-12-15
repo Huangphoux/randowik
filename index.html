@@ -297,10 +297,19 @@
                 ></a>
             </p>
 
-            <section
+            <div
                 data-computed:final="`https://${$lang}.${$page}.org/wiki/${$random}/${$random === 'Special:RandomInCategory' ? $category : $namespace}`"
-                style="display: grid; place-content: center"
+                style="display: grid; gap: 1em; justify-items: center"
             >
+                <iframe
+                    src="https://en.wiktionary.org/wiki/y%C3%AAn_s%C4%A9_phi_l%C3%AD_thu%E1%BA%A7n"
+                    style="
+                        width: stretch;
+                        height: 70dvh;
+                        border: var(--border-width) solid var(--accent);
+                        border-radius: var(--standard-border-radius);
+                    "
+                ></iframe>
                 <button
                     type="button"
                     data-on:click="
@@ -316,13 +325,13 @@
                         iframe.style.borderRadius = 'var(--standard-border-radius)'
                         iframe.setAttribute('data-on:load', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)')
 
-                        document.querySelector('section').after(iframe);
+                        document.querySelector('div').insertAdjacentElement('afterbegin', iframe);
                     "
                     data-on:keydown__window="evt.key === 's' && document.querySelector('button').click()"
                 >
-                    Show the page below (Shortcut: S)
+                    Show a diffrent page (Shortcut: S)
                 </button>
-            </section>
+            </div>
         </main>
 
         <footer>
