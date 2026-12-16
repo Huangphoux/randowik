@@ -42,6 +42,8 @@
             >
                 <iframe
                     src="https://en.wiktionary.org/wiki/y%C3%AAn_s%C4%A9_phi_l%C3%AD_thu%E1%BA%A7n"
+                    srcdoc="<h1>Loading…</h1>"
+                    onload="this.removeAttribute(`srcdoc`)"
                     style="
                         width: stretch;
                         height: 70vh;
@@ -49,22 +51,17 @@
                         border-radius: var(--standard-border-radius);
                     "
                 ></iframe>
+
                 <button
                     type="button"
                     data-on:click="
-                        if ( document.querySelector('iframe') ){ document.querySelector('iframe').remove() }
-            
-                        const iframe = document.createElement('iframe')
+                        const target = document.querySelector('iframe')
+                        const iframe = target.cloneNode()
             
                         iframe.src = $final
                         iframe.srcdoc = '<h1>Loading…</h1>'
-                        iframe.style.width = 'stretch'
-                        iframe.style.height = '70vh'
-                        iframe.style.border = 'var(--border-width) solid var(--accent)'
-                        iframe.style.borderRadius = 'var(--standard-border-radius)'
-                        iframe.setAttribute('onload', 'document.querySelector(`iframe`).removeAttribute(`srcdoc`)')
 
-                        document.querySelector('div').insertAdjacentElement('afterbegin', iframe)
+                        target.replaceWith(iframe)
                         iframe.scrollIntoView()
                     "
                     data-on:keydown__window="evt.key === 's' && document.querySelector('button').click()"
